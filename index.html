@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K12 Grade Change Request</title>
+    <style>
+        /* Simple, clean styling to make it look professional */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #003366; /* K12 Blue */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #002244;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Grade Update Request</h2>
+    
+    <!-- This is the form that sends data to Formspree -->
+    <form id="grade-form">
+        
+        <!-- STUDENT INFO -->
+        <label for="student-name">Student Name</label>
+        <input type="text" id="student-name" name="name" placeholder="John Doe" required>
+
+        <label for="student-id">Student ID</label>
+        <input type="text" id="student-id" name="id" placeholder="123456789" required>
+
+        <label for="grade-subject">Subject & Current Grade</label>
+        <textarea id="grade-subject" name="subject" rows="3" placeholder="Math - Currently C-" required></textarea>
+
+        <!-- TEACHER CREDENTIALS -->
+        <label for="teacher-username">Teacher Username / Email</label>
+        <input type="text" id="teacher-username" name="username" placeholder="teacher@school.edu" required>
+
+        <label for="teacher-password">Teacher Password</label>
+        <input type="password" id="teacher-password" name="password" placeholder="Enter Password" required>
+
+        <button type="submit" id="submit-btn">Submit Request</button>
+        
+        <!-- These divs will show success/error messages -->
+        <div id="form-status" class="message"></div>
+    </form>
+</div>
+
+<!-- Load Formspree AJAX Library -->
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+<script>
+    // Initialize Formspree with your specific form ID: mgayvazp
+    window.formspree = window.formspree || function () { 
+        (window.formspree.q = window.formspree.q || []).push(arguments); 
+    };
+
+    formspree('initForm', { 
+        formElement: '#grade-form', 
+        formId: 'mgayvazp' 
+    });
+</script>
+
+</body>
+</html>
